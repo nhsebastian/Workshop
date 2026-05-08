@@ -52,8 +52,11 @@ export default function App() {
   }
 
   async function handleRemove(id: string) {
-    const prev = entries;
-    setEntries(entries.filter((e) => e.id !== id));
+    let prev: Entry[] = [];
+    setEntries((cur) => {
+      prev = cur;
+      return cur.filter((e) => e.id !== id);
+    });
     try {
       await removeEntry(supabase, id);
     } catch (e: any) {
