@@ -1,43 +1,44 @@
-# Calorie Tracker
+# Esports Team Todo
 
-A workshop demo: a single-screen calorie tracker that logs foods + calories
-against a daily goal, persists to Supabase, and ships to Vercel.
+Coaches assign tasks to players on a shared esports team. Players see their own list and move tasks through `todo → doing → done`.
 
 ## Stack
 - Vite + React + TypeScript + Tailwind
-- Supabase Postgres (browser-side via anon key)
-- Vercel (static hosting)
-
-## Identity & privacy
-This app uses an anonymous UUID stored in `localStorage` as the user identity.
-Every row carries that UUID as `user_id`. RLS is enabled on the `entries`
-table but the policy is open to the `anon` role — anyone with the anon key
-could query all rows. The privacy guarantee is "opaque UUID, not real auth."
-
-For a production app, swap in Supabase Auth and a policy keyed to `auth.uid()`.
+- Supabase (Postgres + Auth + RLS)
+- Deploy: Vercel
 
 ## Local development
 
-```sh
-cp .env.example .env
-# fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+Requires Docker (for the Supabase CLI) and Node 20+.
+
+```bash
 npm install
+supabase start
+# copy the printed URL + anon key + service_role key into .env (see .env.example)
+psql "$(supabase status -o json | jq -r .DB_URL)" -f supabase/schema.sql
 npm run dev
 ```
 
 ## Tests
 
-```sh
+```bash
 npm test
 ```
 
-## Deploy
+Tests run against the local Supabase instance and create/clean up users via the service-role key.
 
-1. Create a Supabase project at https://supabase.com.
-2. Open the SQL editor and run the contents of `supabase/schema.sql`.
-3. Copy the project URL and the `anon` key from Project Settings → API.
-4. Push this repo to GitHub.
-5. Import the repo into Vercel. In the project settings, add env vars:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
-6. Deploy. Vercel auto-detects Vite (`npm run build` → `dist/`).
+## Deploy to Vercel
+
+1. Create a Supabase project at supabase.com (free tier is fine).
+2. In the Supabase SQL editor, paste and run `supabase/schema.sql`.
+3. Connect this repo to Vercel; framework preset = Vite.
+4. In the Vercel project settings, add env vars:
+   - `VITE_SUPABASE_URL` — from the Supabase project (Settings → API)
+   - `VITE_SUPABASE_ANON_KEY` — from the Supabase project (Settings → API)
+5. Deploy. The build runs `npm run build`; Vercel serves `dist/`.
+
+The `SUPABASE_SERVICE_ROLE_KEY` is only used by tests and must never be set in the deployed app.
+
+## Security model (one paragraph)
+
+The browser talks directly to Supabase using the public anon key. Postgres RLS policies — not the client — decide who can read/write what. Coaches have full CRUD on tasks; players can read only their own assigned tasks and update only the `status` column (enforced by a `before update` trigger). Sign-up creates an auth user and a `profiles` row with the chosen role.
