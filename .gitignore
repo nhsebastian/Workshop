@@ -1,6 +1,8 @@
 .claude/
-.env
-.env.local
-.env.*.local
 node_modules
 dist
+.env
+.env.local
+.DS_Store
+supabase/.branches
+supabase/.temp
