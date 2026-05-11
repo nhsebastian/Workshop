@@ -1,5 +1,12 @@
-import { describe, it, expect } from 'vitest';
-import { createTask, toggleDone, deleteTask, type Task } from './tasks';
+import { describe, it, expect, beforeEach } from 'vitest';
+import {
+  createTask,
+  toggleDone,
+  deleteTask,
+  loadTasks,
+  saveTasks,
+  type Task,
+} from './tasks';
 
 const sample = (over: Partial<Task> = {}): Task => ({
   id: 't1',
@@ -58,5 +65,26 @@ describe('deleteTask', () => {
     const list = [sample({ id: 'a' })];
     const out = deleteTask(list, 'zzz');
     expect(out).toEqual(list);
+  });
+});
+
+describe('loadTasks / saveTasks', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('loadTasks returns [] when nothing is stored', () => {
+    expect(loadTasks()).toEqual([]);
+  });
+
+  it('round-trips a list of tasks unchanged', () => {
+    const list = [sample({ id: 'a' }), sample({ id: 'b', done: true })];
+    saveTasks(list);
+    expect(loadTasks()).toEqual(list);
+  });
+
+  it('loadTasks returns [] when stored value is malformed', () => {
+    localStorage.setItem('tasks:v1', 'not json');
+    expect(loadTasks()).toEqual([]);
   });
 });

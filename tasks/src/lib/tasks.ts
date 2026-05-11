@@ -28,3 +28,20 @@ export function toggleDone(tasks: Task[], id: string): Task[] {
 export function deleteTask(tasks: Task[], id: string): Task[] {
   return tasks.filter(t => t.id !== id);
 }
+
+const STORAGE_KEY = 'tasks:v1';
+
+export function loadTasks(): Task[] {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as Task[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveTasks(tasks: Task[]): void {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+}
