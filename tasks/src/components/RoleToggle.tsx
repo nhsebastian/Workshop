@@ -8,7 +8,7 @@ type Props = {
 export function RoleToggle({ role, onChange }: Props) {
   const base = 'px-3 py-1 text-sm rounded';
   const active = 'bg-blue-600 text-white';
-  const inactive = 'bg-gray-200 text-gray-700';
+  const inactive = 'bg-gray-200 text-gray-700 dark:bg-gray-700 dark:text-gray-200';
   return (
     <div className="inline-flex gap-2" role="tablist" aria-label="Role">
       <button

@@ -20,27 +20,30 @@ export function CoachView({ tasks, setTasks }: Props) {
     setDueDate('');
   }
 
+  const inputCls =
+    'rounded border px-3 py-2 bg-white text-gray-900 placeholder-gray-400 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700 dark:placeholder-gray-500';
+
   return (
     <div className="space-y-6">
       <form
         onSubmit={onSubmit}
-        className="grid grid-cols-1 gap-3 rounded border bg-white p-4 sm:grid-cols-4"
+        className="grid grid-cols-1 gap-3 rounded border bg-white p-4 sm:grid-cols-4 dark:border-gray-700 dark:bg-gray-800"
       >
         <input
-          className="rounded border px-3 py-2 sm:col-span-2"
+          className={`${inputCls} sm:col-span-2`}
           placeholder="Task title (e.g. 1 hour aim training)"
           value={title}
           onChange={e => setTitle(e.target.value)}
         />
         <input
-          className="rounded border px-3 py-2"
+          className={inputCls}
           placeholder="Skill (e.g. aim)"
           value={skill}
           onChange={e => setSkill(e.target.value)}
         />
         <input
           type="date"
-          className="rounded border px-3 py-2"
+          className={inputCls}
           value={dueDate}
           onChange={e => setDueDate(e.target.value)}
         />
@@ -52,21 +55,21 @@ export function CoachView({ tasks, setTasks }: Props) {
         </button>
       </form>
 
-      <ul className="divide-y rounded border bg-white">
+      <ul className="divide-y rounded border bg-white dark:divide-gray-700 dark:border-gray-700 dark:bg-gray-800">
         {tasks.length === 0 && (
-          <li className="px-4 py-3 text-sm text-gray-500">No tasks yet.</li>
+          <li className="px-4 py-3 text-sm text-gray-500 dark:text-gray-400">No tasks yet.</li>
         )}
         {tasks.map(t => (
           <li key={t.id} className="flex items-center justify-between px-4 py-3">
             <div>
               <div className="font-medium">{t.title}</div>
-              <div className="text-xs text-gray-500">
+              <div className="text-xs text-gray-500 dark:text-gray-400">
                 {t.skill} · due {t.dueDate} {t.done ? '· done' : ''}
               </div>
             </div>
             <button
               type="button"
-              className="text-sm text-red-600 hover:underline"
+              className="text-sm text-red-600 hover:underline dark:text-red-400"
               onClick={() => setTasks(deleteTask(tasks, t.id))}
             >
               Delete
