@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { RoleToggle, type Role } from './components/RoleToggle';
 import { CoachView } from './coach/CoachView';
+import { PlayerView } from './player/PlayerView';
 import { loadTasks, saveTasks, type Task } from './lib/tasks';
 
 const ROLE_KEY = 'role:v1';
@@ -32,7 +33,7 @@ export default function App() {
         {role === 'coach' ? (
           <CoachView tasks={tasks} setTasks={setTasks} />
         ) : (
-          <div className="text-gray-500">Player view goes here.</div>
+          <PlayerView tasks={tasks} setTasks={setTasks} />
         )}
       </main>
     </div>
