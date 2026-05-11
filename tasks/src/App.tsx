@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { RoleToggle, type Role } from './components/RoleToggle';
+import { CoachView } from './coach/CoachView';
 import { loadTasks, saveTasks, type Task } from './lib/tasks';
 
 const ROLE_KEY = 'role:v1';
@@ -12,7 +13,6 @@ function loadRole(): Role {
 export default function App() {
   const [role, setRole] = useState<Role>(() => loadRole());
   const [tasks, setTasks] = useState<Task[]>(() => loadTasks());
-  void setTasks;
 
   useEffect(() => {
     localStorage.setItem(ROLE_KEY, role);
@@ -30,7 +30,7 @@ export default function App() {
       </header>
       <main className="mx-auto max-w-2xl px-6 py-8">
         {role === 'coach' ? (
-          <div className="text-gray-500">Coach view goes here.</div>
+          <CoachView tasks={tasks} setTasks={setTasks} />
         ) : (
           <div className="text-gray-500">Player view goes here.</div>
         )}
