@@ -61,3 +61,18 @@ describe("listSessions", () => {
     expect(sessions.map((s) => s.date)).toEqual(before);
   });
 });
+
+import { seedSessions } from "./sessions";
+
+describe("seedSessions", () => {
+  it("returns at least 2 sample entries with valid shapes", () => {
+    const seeds = seedSessions();
+    expect(seeds.length).toBeGreaterThanOrEqual(2);
+    for (const s of seeds) {
+      expect(s.id).toMatch(/.+/);
+      expect(s.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(s.notes.length).toBeGreaterThan(0);
+      expect(s.sessionMinutes).toBeGreaterThan(0);
+    }
+  });
+});
