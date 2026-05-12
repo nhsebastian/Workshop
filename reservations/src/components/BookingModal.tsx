@@ -1,16 +1,16 @@
 import { useState } from 'react'
 import type { Room, Booking } from '../lib/types'
-import { ROOMS } from '../lib/rooms'
 import { createBooking, nightsBetween } from '../lib/reservations'
 
 type Props = {
   room: Room
+  rooms: Room[]
   bookings: Booking[]
   onConfirm: (booking: Booking) => void
   onClose: () => void
 }
 
-export function BookingModal({ room, bookings, onConfirm, onClose }: Props) {
+export function BookingModal({ room, rooms, bookings, onConfirm, onClose }: Props) {
   const [checkIn, setCheckIn] = useState('')
   const [checkOut, setCheckOut] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -21,7 +21,7 @@ export function BookingModal({ room, bookings, onConfirm, onClose }: Props) {
 
   function handleConfirm() {
     setError(null)
-    const result = createBooking(ROOMS, bookings, {
+    const result = createBooking(rooms, bookings, {
       roomId: room.id,
       checkIn,
       checkOut,

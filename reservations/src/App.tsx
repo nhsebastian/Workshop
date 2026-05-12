@@ -41,6 +41,7 @@ export default function App() {
       {selected && (
         <BookingModal
           room={selected}
+          rooms={ROOMS}
           bookings={bookings}
           onConfirm={handleConfirm}
           onClose={() => setSelected(null)}
