@@ -1,34 +1,51 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { ROOMS } from './lib/rooms'
+import type { Room, Booking } from './lib/types'
+import { useReservations } from './state/useReservations'
+import { RoomCard } from './components/RoomCard'
+import { BookingModal } from './components/BookingModal'
+import { BookingsList } from './components/BookingsList'
 
 export default function App() {
-  const [status, setStatus] = useState<'loading' | 'ok' | 'down'>('loading')
+  const { bookings, addBooking } = useReservations()
+  const [selected, setSelected] = useState<Room | null>(null)
 
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => (r.ok ? setStatus('ok') : setStatus('down')))
-      .catch(() => setStatus('down'))
-  }, [])
+  function handleConfirm(booking: Booking) {
+    addBooking(booking)
+    setSelected(null)
+  }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-900">
-      <div className="text-center space-y-3">
-        <h1 className="text-4xl font-semibold">playground</h1>
-        <p className="text-slate-600">Vite + React + TS + Tailwind, with an Express backend.</p>
-        <p className="text-sm">
-          API:{' '}
-          <span
-            className={
-              status === 'ok'
-                ? 'text-emerald-600'
-                : status === 'down'
-                ? 'text-red-600'
-                : 'text-slate-500'
-            }
-          >
-            {status}
-          </span>
-        </p>
+    <main className="min-h-screen bg-slate-50 text-slate-900">
+      <div className="mx-auto max-w-5xl px-4 py-10 space-y-10">
+        <header>
+          <h1 className="text-3xl font-semibold">Reservations</h1>
+          <p className="text-slate-600">Pick a room and choose your dates.</p>
+        </header>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium">Rooms</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {ROOMS.map((room) => (
+              <RoomCard key={room.id} room={room} onBook={setSelected} />
+            ))}
+          </div>
+        </section>
+
+        <section className="space-y-4">
+          <h2 className="text-xl font-medium">Your bookings</h2>
+          <BookingsList bookings={bookings} rooms={ROOMS} />
+        </section>
       </div>
+
+      {selected && (
+        <BookingModal
+          room={selected}
+          bookings={bookings}
+          onConfirm={handleConfirm}
+          onClose={() => setSelected(null)}
+        />
+      )}
     </main>
   )
 }
