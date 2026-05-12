@@ -37,3 +37,27 @@ describe("createSession", () => {
     expect(s.focusAreas).toEqual([]);
   });
 });
+
+import { listSessions } from "./sessions";
+
+describe("listSessions", () => {
+  it("sorts by date descending (newest first)", () => {
+    const sessions = [
+      createSession({ date: "2026-05-10", game: "CS2", sessionMinutes: 30, notes: "a" }),
+      createSession({ date: "2026-05-12", game: "CS2", sessionMinutes: 30, notes: "b" }),
+      createSession({ date: "2026-05-11", game: "CS2", sessionMinutes: 30, notes: "c" }),
+    ];
+    const sorted = listSessions(sessions);
+    expect(sorted.map((s) => s.date)).toEqual(["2026-05-12", "2026-05-11", "2026-05-10"]);
+  });
+
+  it("does not mutate the input array", () => {
+    const sessions = [
+      createSession({ date: "2026-05-10", game: "CS2", sessionMinutes: 30, notes: "a" }),
+      createSession({ date: "2026-05-12", game: "CS2", sessionMinutes: 30, notes: "b" }),
+    ];
+    const before = sessions.map((s) => s.date);
+    listSessions(sessions);
+    expect(sessions.map((s) => s.date)).toEqual(before);
+  });
+});

@@ -18,3 +18,6 @@ export const createSession = (input: NewSessionInput): Session => ({
   focusAreas: input.focusAreas ?? [],
   notes: input.notes,
 });
+
+export const listSessions = (sessions: Session[]): Session[] =>
+  [...sessions].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
